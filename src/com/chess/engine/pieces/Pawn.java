@@ -13,9 +13,11 @@ public class Pawn extends Piece{
 
     private static final int[] CANDIATE_MOVE_VECTOR_COORDINATE = {7, 8, 9, 16};
 
-
     public Pawn(final Alliance pieceAlliance, final int piecePosition, final boolean isFirstMove) {
         super(PieceType.PAWN, piecePosition, pieceAlliance, isFirstMove);
+    }
+    public Pawn(Alliance pieceAlliance, final int piecePosition) {
+        super(PieceType.PAWN, piecePosition, pieceAlliance);
     }
 
     @Override
@@ -75,6 +77,10 @@ public class Pawn extends Piece{
         }
 
         return List.copyOf(legalMoves);
+    }
+    @Override
+    public Pawn movePiece(Move move) {
+        return new Pawn(move.getMovedPiece().getPieceAlliance(), move.getDestinationCoordinate());
     }
     @Override
     public String toString(){

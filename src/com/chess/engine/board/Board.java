@@ -3,9 +3,11 @@ package com.chess.engine.board;
 import com.chess.engine.Alliance;
 import com.chess.engine.pieces.*;
 import com.chess.engine.player.BlackPlayer;
+import com.chess.engine.player.Player;
 import com.chess.engine.player.WhitePlayer;
 
 import java.util.*;
+import java.util.stream.Stream;
 
 public class Board {
 
@@ -15,9 +17,10 @@ public class Board {
 
     private final WhitePlayer whitePlayer;
     private final BlackPlayer blackPlayer;
+    private final Player currentPlayer;
 
 
-    private Board(Builder builder){
+    private Board(final Builder builder){
         this.gameBoard = createGameBoard(builder);
         this.whitePieces = calculateActivePieces(this.gameBoard, Alliance.WHITE);
         this.blackPieces = calculateActivePieces(this.gameBoard, Alliance.BLACK);
@@ -27,7 +30,7 @@ public class Board {
 
         this.whitePlayer = new WhitePlayer(this, whiteStandardMoves, blackStandardMoves);
         this.blackPlayer = new BlackPlayer(this, blackStandardMoves, whiteStandardMoves);
-
+        this.currentPlayer = builder.nextMoveMaker.choosePlayer(this.whitePlayer, this.blackPlayer);
     }
 
     @Override
@@ -72,9 +75,19 @@ public class Board {
         return List.copyOf(activePieces);
     }
 
+    public Player whitePlayer() {
+        return this.whitePlayer;
+    }
+    public Player blackPlayer() {
+        return this.blackPlayer;
+    }
+    public Player currentPlayer() {
+        return this.currentPlayer;
+    }
     public Tile getTile(int tileCoordinate) {
         return gameBoard.get(tileCoordinate);
     }
+
     private List<Tile> createGameBoard(Builder builder) {
         final Tile[] tiles =  new Tile[BoardUtils.NUM_TILES];
         for(int i = 0; i < BoardUtils.NUM_TILES; i++){
@@ -82,6 +95,7 @@ public class Board {
         }
         return List.of(tiles);
     }
+
     public static Board createBoard(){
         final Builder builder = new Builder();
         //Black Layout
@@ -121,12 +135,22 @@ public class Board {
         builder.setPiece(new Pawn(Alliance.WHITE, 54, true));
         builder.setPiece(new Pawn(Alliance.WHITE, 55, true));
 
+        builder.setMoveMaker(Alliance.WHITE);
         return builder.build();
+    }
+
+    public Iterable<Move> getAllLegalMove() {
+        return Stream.concat(
+                        this.whitePlayer.getLegalMoves().stream(),
+                        this.blackPlayer.getLegalMoves().stream())
+                .toList();
+
     }
 
     public static class Builder{
         Map<Integer, Piece> boardConfig;
         Alliance nextMoveMaker;
+        Pawn enPassantPawn;
         public Builder(){
             this.boardConfig = new HashMap<>();
         }
@@ -134,12 +158,16 @@ public class Board {
             this.boardConfig.put(piece.getPiecePosition(), piece);
             return this;
         }
-        public Builder setNextMoveMaker(final Alliance nextMoveMaker){
+        public Builder setMoveMaker(final Alliance nextMoveMaker){
             this.nextMoveMaker = nextMoveMaker;
             return this;
         }
         public Board build(){
             return new Board(this);
+        }
+
+        public void setEnPassant(Pawn enPassantPawn) {
+            this.enPassantPawn = enPassantPawn;
         }
     }
 }

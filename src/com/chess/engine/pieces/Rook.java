@@ -18,6 +18,9 @@ public class Rook extends Piece{
     public Rook(final Alliance pieceAlliance, final int piecePosition, final boolean isFirstMove) {
         super(PieceType.ROOK, piecePosition, pieceAlliance, isFirstMove);
     }
+    public Rook(Alliance pieceAlliance, final int piecePosition) {
+        super(PieceType.ROOK, piecePosition, pieceAlliance);
+    }
 
     @Override
     public Collection<Move> calculateLegalMoves(Board board) {
@@ -53,7 +56,10 @@ public class Rook extends Piece{
 
         return List.copyOf(legalMoves);
     }
-
+    @Override
+    public Rook movePiece(Move move) {
+        return new Rook(move.getMovedPiece().getPieceAlliance(), move.getDestinationCoordinate());
+    }
     @Override
     public String toString(){
         return PieceType.ROOK.toString();

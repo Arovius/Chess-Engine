@@ -14,6 +14,9 @@ public class Knight extends Piece{
     public Knight(final Alliance pieceAlliance, final int piecePosition, final boolean isFirstMove) {
         super(PieceType.KNIGHT, piecePosition, pieceAlliance, isFirstMove);
     }
+    public Knight(Alliance pieceAlliance, final int piecePosition) {
+        super(PieceType.KNIGHT, piecePosition, pieceAlliance);
+    }
 
     @Override
     public Collection<Move> calculateLegalMoves(Board board) {
@@ -44,6 +47,10 @@ public class Knight extends Piece{
             }
         }
         return List.copyOf(legalMoves);
+    }
+    @Override
+    public Knight movePiece(Move move) {
+        return new Knight(move.getMovedPiece().getPieceAlliance(), move.getDestinationCoordinate());
     }
     @Override
     public String toString(){

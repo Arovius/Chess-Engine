@@ -17,6 +17,9 @@ public class Queen extends Piece{
     public Queen(final Alliance pieceAlliance, final int piecePosition, final boolean isFirstMove) {
         super(PieceType.QUEEN, piecePosition, pieceAlliance,  isFirstMove);
     }
+    public Queen(Alliance pieceAlliance, final int piecePosition) {
+        super(PieceType.QUEEN, piecePosition, pieceAlliance);
+    }
 
     @Override
     public Collection<Move> calculateLegalMoves(Board board) {
@@ -52,6 +55,10 @@ public class Queen extends Piece{
         }
 
         return List.copyOf(legalMoves);
+    }
+    @Override
+    public Queen movePiece(Move move) {
+        return new Queen(move.getMovedPiece().getPieceAlliance(), move.getDestinationCoordinate());
     }
 
     @Override

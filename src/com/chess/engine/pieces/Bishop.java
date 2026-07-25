@@ -17,6 +17,9 @@ public class Bishop extends Piece{
     public Bishop(Alliance pieceAlliance, final int piecePosition, final boolean isFirstMove) {
         super(PieceType.BISHOP, piecePosition, pieceAlliance,  isFirstMove);
     }
+    public Bishop(Alliance pieceAlliance, final int piecePosition) {
+        super(PieceType.BISHOP, piecePosition, pieceAlliance);
+    }
 
     @Override
     public Collection<Move> calculateLegalMoves(Board board) {
@@ -52,6 +55,11 @@ public class Bishop extends Piece{
         }
 
         return List.copyOf(legalMoves);
+    }
+
+    @Override
+    public Bishop movePiece(Move move) {
+        return new Bishop(move.getMovedPiece().getPieceAlliance(), move.getDestinationCoordinate());
     }
 
     @Override

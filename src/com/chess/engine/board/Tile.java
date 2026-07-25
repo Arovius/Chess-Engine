@@ -1,17 +1,29 @@
+//Key Architecture Concept: Immutability. Once a Tile is created, it can never change.
 package com.chess.engine.board;
-import com.chess.engine.pieces.Piece;
 
+import com.chess.engine.pieces.Piece;
 import java.util.HashMap;
 import java.util.Map;
 
-
 public abstract class Tile {
+
+//    Fields and static variables are here
     protected final int tileCoordinate;
+    private static final Map<Integer, EmptyTile> EMPTY_TILES_CACHE = createAllPossibleEmptyTiles();
+
+//    Constructors are here
     private Tile(int tileCoordinate){
         this.tileCoordinate = tileCoordinate;
     }
 
-    private static final Map<Integer, EmptyTile> EMPTY_TILES_CACHE = createAllPossibleEmptyTiles();
+//    Methods are here
+    public static Tile createTile(final int tileCoordinate, final Piece piece){
+        return piece != null ? new OccupiedTile(tileCoordinate, piece) : EMPTY_TILES_CACHE.get(tileCoordinate);
+    }
+
+    public int getTileCoordinate(){
+        return this.tileCoordinate;
+    }
 
     private static Map<Integer, EmptyTile> createAllPossibleEmptyTiles(){
         Map<Integer, EmptyTile> emptyTileMap = new HashMap<>();
@@ -22,13 +34,11 @@ public abstract class Tile {
 //        return emptyTileMap;
         return Map.copyOf(emptyTileMap);
     }
-    public static Tile createTile(final int tileCoordinate, final Piece piece){
-        return piece != null ? new OccupiedTile(tileCoordinate, piece) : EMPTY_TILES_CACHE.get(tileCoordinate);
-    }
 
+//    Abstract classes are here
     public abstract boolean isTileOccupied();
     public abstract Piece getPiece();
-
+//    Static classes are here
     public static class EmptyTile extends Tile{
         private EmptyTile(final int tileCoordinate){
             super(tileCoordinate);
@@ -56,7 +66,8 @@ public abstract class Tile {
 
         @Override
         public String toString(){
-            return getPiece().getPieceAlliance().isBlack() ? getPiece().toString().toLowerCase() : getPiece().toString();
+            return getPiece().getPieceAlliance().isBlack() ?
+                                                    getPiece().toString().toLowerCase() : getPiece().toString();
         }
         @Override
         public boolean isTileOccupied(){
