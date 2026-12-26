@@ -103,14 +103,14 @@ public abstract class Move {
         @Override
         public boolean equals(final Object other) {
             if(this == other) return true;
-            if(!(other instanceof Move)) return false;
+            if(!(other instanceof AttackMove)) return false;
             final AttackMove otherAttackMove = (AttackMove) other;
             return super.equals(otherAttackMove) &&
                     getAttackedPiece().equals(otherAttackMove.getAttackedPiece());
         }
         @Override
         public Board execute() {
-            return null;
+            return super.execute();
         }
         @Override
         public boolean isAttack(){
@@ -203,7 +203,7 @@ public abstract class Move {
         public Board execute() {
             final Board.Builder builder = new Board.Builder();
             for(final Piece piece : this.board.currentPlayer().getActivePieces()){
-                if(!this.movedPiece.equals(piece)){
+                if(!this.movedPiece.equals(piece) && !this.castleRook.equals(piece)){
                     builder.setPiece(piece);
                 }
             }
@@ -221,8 +221,8 @@ public abstract class Move {
                                   final Piece movedPiece,
                                   final int destinationCoordinate,
                                   final Rook castleRook,
-                                  final int castleRookDestination,
-                                  final int castleRookStart){
+                                  final int castleRookStart,
+                                  final int castleRookDestination){
             super(board, movedPiece, destinationCoordinate, castleRook, castleRookStart,
                     castleRookDestination);
         }
@@ -236,8 +236,8 @@ public abstract class Move {
                                    final Piece movedPiece,
                                    final int destinationCoordinate,
                                    final Rook castleRook,
-                                   final int castleRookDestination,
-                                   final int castleRookStart){
+                                   final int castleRookStart,
+                                   final int castleRookDestination){
             super(board, movedPiece, destinationCoordinate, castleRook, castleRookStart,
                     castleRookDestination);
         }

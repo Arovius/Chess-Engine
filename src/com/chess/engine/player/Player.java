@@ -99,7 +99,6 @@ public abstract class Player {
 
         return new MoveTransition(transitionBoard, move, MoveStatus.DONE);
     }
-    public Collection<Move> getLegalMoves(){ return null; }
     public abstract Collection<Piece> getActivePieces();
     public abstract Alliance getAlliance();
     public abstract Player getOpponent();

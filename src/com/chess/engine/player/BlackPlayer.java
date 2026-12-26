@@ -65,7 +65,7 @@ public class BlackPlayer extends Player {
                     final Tile rookTile = this.board.getTile(0);
                     if(rookTile.isTileOccupied() && rookTile.getPiece().isFirstMove()){
                         //TODO : add castle move
-                        kingCastles.add(new KingSideCastleMove(this.board,
+                        kingCastles.add(new QueenSideCastleMove(this.board,
                                                                this.playerKing,
                                              2,
                                                                (Rook)rookTile.getPiece(),

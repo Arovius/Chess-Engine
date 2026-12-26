@@ -141,8 +141,8 @@ public class Board {
 
     public Iterable<Move> getAllLegalMove() {
         return Stream.concat(
-                        this.whitePlayer.getLegalMoves().stream(),
-                        this.blackPlayer.getLegalMoves().stream())
+                        this.whitePlayer.getLegalMove().stream(),
+                        this.blackPlayer.getLegalMove().stream())
                 .toList();
 
     }

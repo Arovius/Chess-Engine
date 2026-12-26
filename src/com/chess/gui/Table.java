@@ -10,9 +10,13 @@ public class Table {
     public Table(){
         this.gameFrame = new JFrame("JChess");
         final JMenuBar tableMenuBar = new JMenuBar();
-        populateMenubar(tableMenubar);
+        populateMenubar(tableMenuBar);
+        this.gameFrame.setJMenuBar(tableMenuBar);
         this.gameFrame.setVisible(true);
         this.gameFrame.setSize(OUTER_FRAME_DIMENSION);
+    }
+
+    private void populateMenubar(final JMenuBar tableMenuBar) {
     }
 
 }
